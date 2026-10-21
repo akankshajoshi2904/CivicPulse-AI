@@ -14,22 +14,16 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 # AI-powered early detection of local problems
 # ============================================================
 
-
-# -------------------- PAGE SETTINGS --------------------
-
 st.set_page_config(
     page_title="CivicPulse AI",
     page_icon="🌆",
     layout="wide"
 )
 
-
 # -------------------- DATABASE --------------------
 
 def create_database():
-
     connection = sqlite3.connect("civicpulse.db")
-
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -50,14 +44,13 @@ def create_database():
 
 create_database()
 
-
-
 # -------------------- TRAINING DATA --------------------
 
 training_data = pd.read_csv("training_data.csv")
 
 training_text = training_data["problem"].astype(str).tolist()
 training_labels = training_data["category"].astype(str).tolist()
+
 # -------------------- TRAIN / TEST SPLIT --------------------
 
 X_train_text, X_test_text, y_train, y_test = train_test_split(
@@ -67,7 +60,6 @@ X_train_text, X_test_text, y_train, y_test = train_test_split(
     random_state=42,
     stratify=training_labels
 )
-
 
 # -------------------- TF-IDF --------------------
 
@@ -80,24 +72,16 @@ vectorizer = TfidfVectorizer(
 X_train = vectorizer.fit_transform(X_train_text)
 X_test = vectorizer.transform(X_test_text)
 
-
 # -------------------- TRAIN AI MODEL --------------------
 
-model = LogisticRegression(
-    max_iter=1000
-)
-
+model = LogisticRegression(max_iter=1000)
 model.fit(X_train, y_train)
-
 
 # -------------------- MODEL EVALUATION --------------------
 
 test_predictions = model.predict(X_test)
 
-model_accuracy = accuracy_score(
-    y_test,
-    test_predictions
-)
+model_accuracy = accuracy_score(y_test, test_predictions)
 
 model_report = classification_report(
     y_test,
@@ -112,18 +96,61 @@ model_confusion_matrix = confusion_matrix(
     labels=model.classes_
 )
 
-
 # -------------------- AI CATEGORY PREDICTION --------------------
 
 def predict_category(problem):
+    """
+    Use TF-IDF and Logistic Regression for category prediction.
+    Correct clear road-damage descriptions when generic safety wording
+    would otherwise pull the prediction toward another category.
+    """
+    text = re.sub(r"\s+", " ", str(problem).lower()).strip()
 
-    transformed_problem = vectorizer.transform([problem])
-
+    transformed_problem = vectorizer.transform([text])
     prediction = model.predict(transformed_problem)[0]
 
     probabilities = model.predict_proba(transformed_problem)[0]
+    confidence = float(max(probabilities) * 100)
 
-    confidence = max(probabilities) * 100
+    road_damage_terms = (
+        "pothole",
+        "potholes",
+        "road surface is damaged",
+        "damaged road",
+        "road is damaged",
+        "road has large cracks",
+        "large cracks in the road",
+        "street has broken patches",
+        "broken patches on the road",
+        "pavement is badly damaged",
+        "section of the road has collapsed",
+        "road has collapsed",
+    )
+
+    water_drainage_terms = (
+        "waterlogging",
+        "water logging",
+        "standing water",
+        "sewage water",
+        "sewage is",
+        "drainage",
+        "blocked drain",
+        "drain is blocked",
+        "drain is overflowing",
+        "drain overflowing",
+        "rainwater is not draining",
+        "water is collecting",
+        "flooded",
+        "flooding",
+    )
+
+    has_road_damage = any(term in text for term in road_damage_terms)
+    has_explicit_water_issue = any(
+        term in text for term in water_drainage_terms
+    )
+
+    if has_road_damage and not has_explicit_water_issue:
+        prediction = "Road / Pothole"
 
     return prediction, confidence
 
@@ -131,9 +158,7 @@ def predict_category(problem):
 # -------------------- RISK CALCULATION --------------------
 
 def calculate_risk(problem, category):
-
     text = problem.lower()
-
     risk = 30
 
     high_risk_words = [
@@ -191,7 +216,6 @@ def calculate_risk(problem, category):
 # -------------------- SIMILARITY SEARCH --------------------
 
 def find_similar_reports(problem):
-
     connection = sqlite3.connect("civicpulse.db")
 
     reports = pd.read_sql_query(
@@ -235,9 +259,7 @@ def find_similar_reports(problem):
 # -------------------- SAVE REPORT --------------------
 
 def save_report(problem, location, category, severity, risk_score):
-
     connection = sqlite3.connect("civicpulse.db")
-
     cursor = connection.cursor()
 
     cursor.execute(
@@ -263,7 +285,6 @@ def save_report(problem, location, category, severity, risk_score):
 # -------------------- LOAD REPORTS --------------------
 
 def load_reports():
-
     connection = sqlite3.connect("civicpulse.db")
 
     reports = pd.read_sql_query(
@@ -272,15 +293,12 @@ def load_reports():
     )
 
     connection.close()
-
     return reports
-
 
 
 # ============================================================
 # USER INTERFACE
 # ============================================================
-
 
 def normalize_text(value):
     return str(value).strip().lower()
@@ -297,13 +315,29 @@ def get_priority_label(severity):
 
 def get_priority_reason(category, severity):
     category_reasons = {
-        "Road / Pothole": "The report describes a road condition that may affect vehicles or pedestrians.",
-        "Waterlogging / Drainage": "The report describes water or drainage problems that may affect movement and safety.",
-        "Public Safety": "The report contains a public-safety concern that may need attention.",
-        "Traffic": "The report describes a traffic-related problem that may affect daily travel.",
-        "Streetlight": "The report describes a lighting problem that may reduce visibility in the area.",
-        "Garbage / Waste": "The report describes a waste-related problem that may affect the local area.",
-        "Water Supply": "The report describes a water-supply problem affecting the community."
+        "Road / Pothole": (
+            "The report describes a road condition that may affect "
+            "vehicles or pedestrians."
+        ),
+        "Waterlogging / Drainage": (
+            "The report describes water or drainage problems that may "
+            "affect movement and safety."
+        ),
+        "Public Safety": (
+            "The report contains a public-safety concern that may need attention."
+        ),
+        "Traffic": (
+            "The report describes a traffic-related problem that may affect daily travel."
+        ),
+        "Streetlight": (
+            "The report describes a lighting problem that may reduce visibility in the area."
+        ),
+        "Garbage / Waste": (
+            "The report describes a waste-related problem that may affect the local area."
+        ),
+        "Water Supply": (
+            "The report describes a water-supply problem affecting the community."
+        )
     }
 
     base = category_reasons.get(
@@ -313,8 +347,10 @@ def get_priority_reason(category, severity):
 
     if severity in ["Critical", "High"]:
         return base + " The report has been marked for higher attention."
+
     if severity == "Medium":
         return base + " The issue may need monitoring if more reports appear."
+
     return base + " More community reports can help show whether the issue is recurring."
 
 
@@ -323,7 +359,9 @@ def get_area_signals(reports):
         return pd.DataFrame(columns=["location", "category", "reports"])
 
     signals = reports.copy()
-    signals["location_key"] = signals["location"].astype(str).str.strip().str.lower()
+    signals["location_key"] = (
+        signals["location"].astype(str).str.strip().str.lower()
+    )
 
     grouped = (
         signals.groupby(["location_key", "category"], as_index=False)
@@ -335,7 +373,10 @@ def get_area_signals(reports):
 
     return (
         grouped[grouped["reports"] >= 2]
-        .sort_values(["reports", "location"], ascending=[False, True])
+        .sort_values(
+            ["reports", "location"],
+            ascending=[False, True]
+        )
         .reset_index(drop=True)
     )
 
@@ -343,7 +384,6 @@ def get_area_signals(reports):
 # -------------------- SIDEBAR --------------------
 
 with st.sidebar:
-
     st.title("🌆 CivicPulse AI")
 
     st.write(
@@ -368,9 +408,7 @@ with st.sidebar:
 # ============================================================
 
 if page == "🚨 Report Problem":
-
     st.title("🌆 CivicPulse AI")
-
     st.subheader("Report a problem in your area")
 
     st.write(
@@ -379,7 +417,6 @@ if page == "🚨 Report Problem":
     )
 
     st.divider()
-
     st.header("📍 Submit a Report")
 
     problem = st.text_area(
@@ -396,14 +433,16 @@ if page == "🚨 Report Problem":
         placeholder="Example: Sector 56, Gurugram"
     )
 
-    st.caption("You do not need to choose a problem category. The system identifies it from your description.")
+    st.caption(
+        "You do not need to choose a problem category. "
+        "The system identifies it from your description."
+    )
 
     if st.button(
         "Submit Report",
         type="primary",
         use_container_width=True
     ):
-
         if not problem.strip():
             st.warning("Please describe the problem.")
 
@@ -411,9 +450,7 @@ if page == "🚨 Report Problem":
             st.warning("Please enter the location.")
 
         else:
-
             with st.spinner("Reviewing your report..."):
-
                 category, _ = predict_category(problem)
 
                 risk_score, severity = calculate_risk(
@@ -436,18 +473,19 @@ if page == "🚨 Report Problem":
                 updated_reports = load_reports()
 
             location_key = normalize_text(location)
+
             same_area = updated_reports[
                 updated_reports["location"].map(normalize_text) == location_key
             ]
+
             same_problem = same_area[
                 same_area["category"] == category
             ]
+
             same_problem_count = len(same_problem)
 
             st.success("Your report has been added to the community records.")
-
             st.divider()
-
             st.header("What we found")
 
             col1, col2, col3 = st.columns(3)
@@ -463,7 +501,6 @@ if page == "🚨 Report Problem":
 
             st.write("**Why this priority?**")
             st.write(get_priority_reason(category, severity))
-
             st.divider()
 
             col1, col2 = st.columns(2)
@@ -478,10 +515,14 @@ if page == "🚨 Report Problem":
                     )
                 else:
                     st.write(
-                        f"{len(similar_reports)} related report(s) were found in the community records."
+                        f"{len(similar_reports)} related report(s) were found "
+                        "in the community records."
                     )
+
                     st.caption(
-                        "These reports are used to identify recurring problems; they are not treated as proof that the reports are the same incident."
+                        "These reports are used to identify recurring problems; "
+                        "they are not treated as proof that the reports are "
+                        "the same incident."
                     )
 
             with col2:
@@ -489,32 +530,41 @@ if page == "🚨 Report Problem":
 
                 if same_problem_count >= 3:
                     st.error(
-                        f"Repeated problem detected — {same_problem_count} reports for {category} in this area."
+                        f"Repeated problem detected — {same_problem_count} "
+                        f"reports for {category} in this area."
                     )
+
                     st.write(
-                        "This is a strong recurring-report signal and may deserve local attention."
+                        "This is a strong recurring-report signal and may "
+                        "deserve local attention."
                     )
 
                 elif same_problem_count == 2:
                     st.warning(
-                        "Early recurring signal — 2 reports for this problem type were found in this area."
+                        "Early recurring signal — 2 reports for this problem "
+                        "type were found in this area."
                     )
+
                     st.write(
-                        "More reports can help confirm whether this is becoming a recurring local issue."
+                        "More reports can help confirm whether this is becoming "
+                        "a recurring local issue."
                     )
 
                 else:
                     st.success("No repeated problem signal yet.")
+
                     st.write(
-                        "This report is currently the only report for this problem type in this area."
+                        "This report is currently the only report for this "
+                        "problem type in this area."
                     )
 
             st.divider()
-
             st.subheader("💡 What happens next?")
+
             st.write(
                 "Your report is now part of the community dataset. "
-                "As more people report problems, CivicPulse can highlight repeated issues and areas that may need attention."
+                "As more people report problems, CivicPulse can highlight "
+                "repeated issues and areas that may need attention."
             )
 
 
@@ -523,50 +573,51 @@ if page == "🚨 Report Problem":
 # ============================================================
 
 elif page == "📊 Community Dashboard":
-
     st.title("📊 Community Problem Dashboard")
 
     st.write(
-        "A simple view of the problems people have reported and the areas where issues are recurring."
+        "A simple view of the problems people have reported and the areas "
+        "where issues are recurring."
     )
 
     reports = load_reports()
 
     if reports.empty:
-
         st.info(
-            "No reports yet. Submit the first community report to start building local insights."
+            "No reports yet. Submit the first community report to start "
+            "building local insights."
         )
 
     else:
-
         st.subheader("🔎 Explore community reports")
-
         filter_col1, filter_col2 = st.columns(2)
 
         # Clean area names for display and avoid duplicate entries caused by
         # accidental spaces/capitalization differences in submitted reports.
         area_map = {}
+
         for raw_area in reports["location"].dropna().astype(str):
             clean_area = raw_area.strip()
             area_map.setdefault(normalize_text(clean_area), clean_area)
 
-        area_options = ["All areas"] + sorted(area_map.values(), key=str.lower)
+        area_options = ["All areas"] + sorted(
+            area_map.values(),
+            key=str.lower
+        )
 
         category_map = {}
+
         for raw_category in reports["category"].dropna().astype(str):
             clean_category = raw_category.strip()
             category_map.setdefault(normalize_text(clean_category), clean_category)
 
         category_options = ["All problem types"] + sorted(
-            category_map.values(), key=str.lower
+            category_map.values(),
+            key=str.lower
         )
 
         with filter_col1:
-            selected_area = st.selectbox(
-                "Area",
-                area_options
-            )
+            selected_area = st.selectbox("Area", area_options)
 
         with filter_col2:
             selected_category = st.selectbox(
@@ -578,8 +629,10 @@ elif page == "📊 Community Dashboard":
 
         if selected_area != "All areas":
             selected_area_key = normalize_text(selected_area)
+
             filtered_reports = filtered_reports[
-                filtered_reports["location"].map(normalize_text) == selected_area_key
+                filtered_reports["location"].map(normalize_text)
+                == selected_area_key
             ]
 
         if selected_category != "All problem types":
@@ -591,9 +644,17 @@ elif page == "📊 Community Dashboard":
 
         total_reports = len(filtered_reports)
         repeated_problem_groups = len(area_signals)
-        areas_to_watch = area_signals["location"].nunique() if not area_signals.empty else 0
+
+        areas_to_watch = (
+            area_signals["location"].nunique()
+            if not area_signals.empty
+            else 0
+        )
+
         higher_priority = len(
-            filtered_reports[filtered_reports["severity"].isin(["High", "Critical"])]
+            filtered_reports[
+                filtered_reports["severity"].isin(["High", "Critical"])
+            ]
         )
 
         col1, col2, col3, col4 = st.columns(4)
@@ -611,7 +672,6 @@ elif page == "📊 Community Dashboard":
             st.metric("Higher-priority reports", higher_priority)
 
         st.divider()
-
         col1, col2 = st.columns(2)
 
         with col1:
@@ -633,7 +693,10 @@ elif page == "📊 Community Dashboard":
                 filtered_reports["severity"]
                 .map(get_priority_label)
                 .value_counts()
-                .reindex(["Normal", "Medium", "High", "Urgent"], fill_value=0)
+                .reindex(
+                    ["Normal", "Medium", "High", "Urgent"],
+                    fill_value=0
+                )
                 .rename_axis("Priority")
                 .to_frame("Reports")
             )
@@ -641,22 +704,20 @@ elif page == "📊 Community Dashboard":
             st.bar_chart(priority_counts)
 
         st.divider()
-
         st.subheader("📍 Areas with repeated problems")
 
         if area_signals.empty:
             st.info(
                 "No area has received multiple reports for the same problem type yet."
             )
+
         else:
             display_signals = area_signals[
                 ["location", "category", "reports"]
             ].copy()
-            display_signals.columns = [
-                "Area",
-                "Problem",
-                "Reports"
-            ]
+
+            display_signals.columns = ["Area", "Problem", "Reports"]
+
             st.dataframe(
                 display_signals.head(10),
                 use_container_width=True,
@@ -664,7 +725,6 @@ elif page == "📊 Community Dashboard":
             )
 
         st.divider()
-
         st.subheader("⚠️ Problems that may need attention")
 
         attention = filtered_reports[
@@ -678,11 +738,16 @@ elif page == "📊 Community Dashboard":
             st.success(
                 "No reports are currently marked High or Urgent."
             )
+
         else:
-            attention["Priority"] = attention["severity"].map(get_priority_label)
+            attention["Priority"] = attention["severity"].map(
+                get_priority_label
+            )
+
             attention = attention[
                 ["problem", "location", "category", "Priority", "created_at"]
             ]
+
             attention.columns = [
                 "Reported problem",
                 "Area",
@@ -690,6 +755,7 @@ elif page == "📊 Community Dashboard":
                 "Priority",
                 "Reported at"
             ]
+
             st.dataframe(
                 attention,
                 use_container_width=True,
@@ -697,14 +763,16 @@ elif page == "📊 Community Dashboard":
             )
 
         st.divider()
-
         st.subheader("🕒 Recent community reports")
 
         recent = filtered_reports.head(10).copy()
+
         recent = recent[
             ["problem", "location", "category", "severity", "created_at"]
         ]
+
         recent["severity"] = recent["severity"].map(get_priority_label)
+
         recent.columns = [
             "Reported problem",
             "Area",
@@ -720,13 +788,17 @@ elif page == "📊 Community Dashboard":
         )
 
         st.divider()
-
         st.subheader("💬 What CivicPulse does")
+
         st.write(
-            "CivicPulse AI turns individual community reports into useful local insights. "
-            "It organizes reported problems, looks for repeated issues, and highlights areas where multiple reports may indicate a recurring concern."
+            "CivicPulse AI turns individual community reports into useful "
+            "local insights. It organizes reported problems, looks for "
+            "repeated issues, and highlights areas where multiple reports "
+            "may indicate a recurring concern."
         )
 
         st.caption(
-            "Community signals are based on reports submitted to this application and should be treated as indicators, not official government assessments."
+            "Community signals are based on reports submitted to this "
+            "application and should be treated as indicators, not official "
+            "government assessments."
         )
