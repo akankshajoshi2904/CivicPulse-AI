@@ -1,57 +1,267 @@
 problem,category
-"The road outside the shopping complex has a huge hole and bikes are swerving around it.","Road / Pothole"
-"Several sections of the street surface have broken apart and driving has become difficult.","Road / Pothole"
-"There is a damaged patch of road near the school that is causing vehicles to slow down.","Road / Pothole"
-"People are struggling to drive through this street because the pavement is badly damaged.","Road / Pothole"
-"A deep hole has appeared near the bus stop and two-wheelers are having trouble crossing it.","Road / Pothole"
-"The road has developed large cracks and motorists are avoiding one side of the lane.","Road / Pothole"
-"Part of the road has collapsed near the market and traffic is being affected.","Road / Pothole"
-"The surface near the junction is badly broken and could damage vehicles.","Road / Pothole"
-"The entire lane becomes dark after sunset because several lamps have stopped working.","Streetlight"
-"The light outside the school has been off for several nights and visibility is poor.","Streetlight"
-"People cannot see the footpath properly at night because the nearby lamps are not working.","Streetlight"
-"Several lights along this road are flickering and then switching off.","Streetlight"
-"The area around the bus stop has very poor lighting once it gets dark.","Streetlight"
-"The lamp near the crossing is broken and pedestrians are finding it difficult to see.","Streetlight"
-"Residents are reporting that the road has become unusually dark at night.","Streetlight"
-"The lights around the market entrance are not functioning properly after sunset.","Streetlight"
-"Garbage bags have been left beside the market for several days and the area smells bad.","Garbage / Waste"
-"The collection vehicle has not visited this street and waste is piling up.","Garbage / Waste"
-"Plastic and household waste are scattered around the residential entrance.","Garbage / Waste"
-"An overflowing bin is attracting stray animals near the park.","Garbage / Waste"
-"People are complaining about rubbish accumulating beside the service road.","Garbage / Waste"
-"The waste has not been cleared from the area near the school.","Garbage / Waste"
-"A large pile of discarded material is blocking part of the footpath.","Garbage / Waste"
-"The community bin is full and residents have started leaving bags around it.","Garbage / Waste"
-"Cars are barely moving because vehicles are blocking both sides of the road.","Traffic"
-"The junction is heavily congested and commuters are taking much longer than usual.","Traffic"
-"A long queue of vehicles has formed near the metro entrance.","Traffic"
-"Vehicles are moving extremely slowly outside the market during the evening.","Traffic"
-"Illegal parking is making it difficult for cars to pass through this lane.","Traffic"
-"The intersection is experiencing severe congestion and buses are getting delayed.","Traffic"
-"Traffic has become unusually slow near the main crossing.","Traffic"
-"Commuters are stuck because too many vehicles are using the narrow road at once.","Traffic"
-"The taps in several apartments have almost no pressure since yesterday.","Water Supply"
-"Residents have been unable to get enough water for their daily needs.","Water Supply"
-"The building is receiving water only for a short period each day.","Water Supply"
-"Families in this neighbourhood are facing an irregular water supply.","Water Supply"
-"There is barely any water coming from the household taps.","Water Supply"
-"Residents are running out of stored drinking water because the supply has stopped.","Water Supply"
-"The water pressure has dropped significantly across the residential block.","Water Supply"
-"People in the apartment complex are reporting repeated interruptions in their water service.","Water Supply"
-"Rainwater has collected across the street and pedestrians cannot cross safely.","Waterlogging / Drainage"
-"The drain beside the road appears blocked and water is backing up onto the street.","Waterlogging / Drainage"
-"Sewage has spread onto the pavement near the bus stop.","Waterlogging / Drainage"
-"After the rain, a large amount of water remains on the road for hours.","Waterlogging / Drainage"
-"The drainage channel is overflowing and nearby vehicles are struggling to pass.","Waterlogging / Drainage"
-"Water has accumulated outside the market and people are walking around the flooded section.","Waterlogging / Drainage"
-"The street is flooded because the nearby drain is not carrying water away.","Waterlogging / Drainage"
-"Standing water has formed near the intersection and is making the road difficult to use.","Waterlogging / Drainage"
-"A damaged railing beside the footpath could cause someone to fall.","Public Safety"
-"The open section near the construction area is creating a danger for pedestrians.","Public Safety"
-"People are concerned about a broken barrier near the bus stop.","Public Safety"
-"A loose metal structure is hanging over the walkway and could injure someone.","Public Safety"
-"The pedestrian path has become unsafe because part of the protective railing is missing.","Public Safety"
-"Children are at risk because an uncovered section has been left beside the walkway.","Public Safety"
-"A damaged safety barrier near the crossing is creating a serious hazard.","Public Safety"
-"Residents are avoiding the area because a dangerous obstruction has appeared on the footpath.","Public Safety"
+A gaping crater near the petrol station punctured my front tire this morning.,Road / Pothole
+The asphalt surface on Maple Avenue has crumbled into deep uneven ruts.,Road / Pothole
+Motorcyclists keep swerving abruptly to dodge broken tarmac patches near the bridge.,Road / Pothole
+Part of the outer lane subsided leaving a dangerous dip right before the turn.,Road / Pothole
+Rain washed away loose gravel leaving jagged road holes outside the clinic.,Road / Pothole
+Heavy trucks broke the concrete road slab near the warehouse gate.,Road / Pothole
+There is a hug pathhole right after the speed bump near block C.,Road / Pothole
+Buses jolt hard over the sunken trench patch across the main junction.,Road / Pothole
+Sharp edges of a deep pothole are damaging car rims outside the mall.,Road / Pothole
+The street pavement for vehicles has eroded badly for nearly fifty meters.,Road / Pothole
+Sunken tarmac around the central lane creates a sudden drop for bikes.,Road / Pothole
+Two-wheelers are losing balance on the cracked and broken lane near the college.,Road / Pothole
+Deep fissures run across the tarmac at the flyover exit.,Road / Pothole
+Road resurfacing wore off quickly and potholes reappeared everywhere.,Road / Pothole
+The entire stretch behind the stadium goes pitch black after seven in the evening.,Streetlight
+Four consecutive lamp posts along Elm Street have failed since Monday.,Streetlight
+A streetlight outside the girls hostel keeps blinking off every few minutes.,Streetlight
+Pedestrians use phone flashlights because the walkway lamps are dead.,Streetlight
+The high-mast tower at the central roundabout has stopped illuminating the crossing.,Streetlight
+Broken street lighting near the railway bridge creates a dangerous dark zone.,Streetlight
+Lamps along the canal road stay off all night despite repeated complaints.,Streetlight
+One utility pole lamp shattered during the storm and remains dark.,Streetlight
+Poor night visibility outside the clinic because nearby street lights are fused.,Streetlight
+The service lane lights never turn on automatically at dusk anymore.,Streetlight
+Dark blind spot near the subway entrance due to three non-working street lamps.,Streetlight
+Flickering LED pole lights along the ring road strain drivers' eyes.,Streetlight
+No working street lamp exists along the school boundary wall at night.,Streetlight
+Faulty wiring disconnected all streetlights on our residential crescent.,Streetlight
+Municipal collection vans skipped our lane for five consecutive days.,Garbage / Waste
+Household trash bags are stacked waist-high beside the overflowing corner bin.,Garbage / Waste
+Rotting food scraps in the unemptied market dumpster draw swarms of flies.,Garbage / Waste
+Stray animals tore open piled garbage bags outside the apartment lobby.,Garbage / Waste
+A broken community dustbin leaks foul liquid across the roadside curb.,Garbage / Waste
+Plastic wrappers and kitchen refuse are spilling out of the sector bin.,Garbage / Waste
+The garbage pickup schedule has collapsed and waste piles grow daily.,Garbage / Waste
+Overflowing trash receptacles behind the bakery smell terrible in the heat.,Garbage / Waste
+Sanitation carts leave half the spilled rubbish behind after emptying containers.,Garbage / Waste
+Uncollected domestic waste near the primary school gate creates hygiene risks.,Garbage / Waste
+Residents have nowhere to dispose waste because the damaged bin was never replaced.,Garbage / Waste
+Discarded packaging and household trash are piling up at the alley entrance.,Garbage / Waste
+Foul odor rises from three-day-old wet waste bags on the street corner.,Garbage / Waste
+Garbage mound beside the dairy booth blocks space for parked bicycles.,Garbage / Waste
+Twenty minutes of rainfall left knee-deep water standing outside the metro gate.,Waterlogging / Drainage
+Clogged stormwater grates prevent rainwater from draining off the main avenue.,Waterlogging / Drainage
+Vehicles keep stalling in flooded rainwater under the railway bridge.,Waterlogging / Drainage
+Stagnant puddles from Tuesday's downpour still cover half the school lane.,Waterlogging / Drainage
+Choked roadside drains pushed muddy rainwater back into ground-floor garages.,Waterlogging / Drainage
+Silted drainage channels along the highway ramp cause instant flash flooding.,Waterlogging / Drainage
+Commuters must wade through ankle-deep water to reach the bus shelter.,Waterlogging / Drainage
+Blocked culvert pipes keep the low-lying market square submerged after rain.,Waterlogging / Drainage
+Rainwater pools across the turning radius hiding deep road holes underneath.,Waterlogging / Drainage
+Overflowing storm drain beside the clinic spills runoff across both lanes.,Waterlogging / Drainage
+"No proper drainage outlet exists here, turning the parking lot into a lake.",Waterlogging / Drainage
+Leaves and plastic bags sealed the street gully grating before monsoon.,Waterlogging / Drainage
+Waterlogged crossroads force pedestrians onto narrow raised medians.,Waterlogging / Drainage
+Standing rainwater beside parked cars breeds mosquitoes all week.,Waterlogging / Drainage
+Household taps have remained bone dry in block F since yesterday afternoon.,Water Supply
+Water flow drops so weak that upper-floor apartments receive nothing.,Water Supply
+Brownish muddy liquid came out of drinking water taps this morning.,Water Supply
+Municipal supply arrives at erratic odd hours for barely fifteen minutes.,Water Supply
+A ruptured underground water main near the circle is gushing clean water.,Water Supply
+Families are spending heavily on private tankers due to zero tap supply.,Water Supply
+Tap water carries a strong chemical taste and leaves sediment in buckets.,Water Supply
+Water pressure vanished across twelve houses right after nearby pipe maintenance.,Water Supply
+Public standpost taps run dry before residents can fill drinking containers.,Water Supply
+Continuous leakage from a cracked supply valve wastes potable water daily.,Water Supply
+Taps sputter air instead of water throughout scheduled morning supply.,Water Supply
+Contaminated yellowish tap water raised illness worries among residents.,Water Supply
+Our residential wing received no drinking water for forty-eight hours.,Water Supply
+Weak line pressure fails to reach even first-floor overhead storage tanks.,Water Supply
+Standstill gridlock traps commuters for forty minutes at the IT park junction.,Traffic
+Dead traffic lights at the four-way crossing caused complete lane chaos.,Traffic
+Illegally parked delivery vans narrow the busy market street to one lane.,Traffic
+Wrong-side driving near the flyover exit halts oncoming vehicles.,Traffic
+Buses halting mid-carriageway create long tailbacks outside the terminal.,Traffic
+Evening rush hour backs up vehicles over a kilometer before the toll booth.,Traffic
+Double-parked cars outside the banquet hall choked emergency ambulance movement.,Traffic
+Short green-light cycles at the main intersection trigger endless queues.,Traffic
+Unregulated auto-rickshaw stands block commuters exiting the railway gate.,Traffic
+Heavy commercial trucks entering midday stalled traffic across three blocks.,Traffic
+Flashing amber signals during peak office hours lead to constant bottlenecks.,Traffic
+School pickup cars double-parked across both directions jam the avenue.,Traffic
+Poorly placed U-turn divider causes vehicles to lock up the central lanes.,Traffic
+Bumper-to-bumper congestion paralyzes the bridge approach every weekday evening.,Traffic
+Two mobile snatching incidents happened near the dark subway exit this week.,Public Safety
+Broken CCTV cameras leave the isolated station lane completely unmonitored.,Public Safety
+Speeding motorcycles race recklessly down our residential avenue past midnight.,Public Safety
+An abandoned building with collapsed fencing attracts trespassers at night.,Public Safety
+Women commuters report frequent harassment near the unlit underpass stairs.,Public Safety
+Drunk groups fighting outside late-night stalls threaten passersby.,Public Safety
+Illegally stored gas cylinders behind cramped shops pose severe fire danger.,Public Safety
+A rusted abandoned car has sat uninspected in the narrow lane for a month.,Public Safety
+Lack of night police patrolling coincided with three recent home break-ins.,Public Safety
+Dilapidated brickwork on an empty corner structure risks falling onto walkers.,Public Safety
+Vandalism of parked vehicle mirrors occurred twice this week on lane 5.,Public Safety
+Padlocked emergency exits at the crowded market arcade endanger shoppers.,Public Safety
+Unverified loiterers camp inside the unlocked community basement after dark.,Public Safety
+Sharp metal rods protruding from a ruined wall create serious injury risk.,Public Safety
+Thick acrid smoke drifts into flats from plastic waste burned every evening.,Air Pollution
+Industrial chimneys nearby release choking chemical fumes after midnight.,Air Pollution
+Uncovered stone-crusher trucks blanket the neighborhood in fine white dust.,Air Pollution
+Open leaf and rubber burning near the park triggers severe coughing fits.,Air Pollution
+Black soot settles on balconies from an unfiltered brick kiln downwind.,Air Pollution
+Toxic wire-burning smoke fills the railway colony with unbearable odor.,Air Pollution
+Asthma patients struggle to breathe as dense smog hangs over the sector.,Air Pollution
+Idling diesel buses outside residential windows pump heavy exhaust fumes indoors.,Air Pollution
+Road sweeping without water sprinkling raises suffocating dust clouds daily.,Air Pollution
+Strong solvent vapors leak from an unventilated workshop into adjacent homes.,Air Pollution
+Smoldering dump-yard fire blankets three blocks in hazy grey smoke.,Air Pollution
+Hot-mix asphalt plant emissions cause stinging eyes and sore throats.,Air Pollution
+Dry brush fires along the highway margin drop visibility and choke commuters.,Air Pollution
+Cement bagging shed releases airborne powder across the school playground.,Air Pollution
+Wedding banquet speakers rattle bedroom windowpanes well past midnight.,Noise Pollution
+Too much noise from blaring loudspeakers disrupts elderly sleep every night.,Noise Pollution
+Continuous pressure-horn honking echoes inside the marked hospital silent zone.,Noise Pollution
+Unmuffled motorcycle exhausts roar through the residential lane at 1 am.,Noise Pollution
+A loud diesel generator beside our wall runs nonstop at deafening volume.,Noise Pollution
+Late-night concrete drilling and hammering continue past eleven o'clock.,Noise Pollution
+Nightclub bass vibrations shake apartment floors every Friday and Saturday.,Noise Pollution
+Commercial metal-cutting saws shriek beside the primary school all morning.,Noise Pollution
+Street promotion vans blast recorded ads through megaphones all afternoon.,Noise Pollution
+Faulty industrial cooling chillers emit an unbearable low-frequency roar.,Noise Pollution
+Loudspeaker testing at five in the morning wakes up the entire block.,Noise Pollution
+Defective warehouse alarm siren has been wailing continuously for hours.,Noise Pollution
+Modified car subwoofers boom at full volume on the parked service lane.,Noise Pollution
+Nighttime steel rod unloading clangs loudly outside ground-floor bedrooms.,Noise Pollution
+Black raw sewage bubbles continuously out of the choked street manhole.,Sewage Problems
+Burst sewer line behind the grocery row floods the alley with foul sludge.,Sewage Problems
+Toilets on the ground floor keep backing up due to a blocked main sewer.,Sewage Problems
+Pungent sewer gas odor makes it impossible to open kitchen windows.,Sewage Problems
+An uncovered manhole brimming with wastewater threatens passing pedestrians.,Sewage Problems
+Broken sewerage chamber outside house 18 leaks dirty effluent daily.,Sewage Problems
+Overflowing septic tank discharges untreated waste onto the public path.,Sewage Problems
+Raw sewage mixes with roadside puddles right outside the bus bay.,Sewage Problems
+Ruptured underground sewer joint caused foul water to seep into basements.,Sewage Problems
+Choked gutter lines spill dark smelly wastewater across the temple lane.,Sewage Problems
+Sewage pump breakdown backed effluent up into ten neighborhood drains.,Sewage Problems
+Foul-smelling black slime coats the walkway beside the blocked sewer pit.,Sewage Problems
+Disconnected sanitary pipe dumps household wastewater onto the empty corner.,Sewage Problems
+Urgent sewer jetting is needed for the clogged main trunk along avenue D.,Sewage Problems
+There is no electricity in my area for the past seven hours.,Electricity Problems
+Wild voltage fluctuations burned out two air conditioners in our building.,Electricity Problems
+A pole-mounted transformer sparks loudly whenever evening load spikes.,Electricity Problems
+Snapped overhead power wire lies dangerously across the wet curb.,Electricity Problems
+Frequent unannounced blackouts hit our block four times every afternoon.,Electricity Problems
+One electrical phase failed leaving half the street completely without power.,Electricity Problems
+A tilted electric pole with sagging live cables hangs over parked cars.,Electricity Problems
+Burning plastic smell emanates from the unlocked street feeder pillar.,Electricity Problems
+Dim lights and slow ceiling fans persist all night due to severe low voltage.,Electricity Problems
+Exposed live fuse wires on pole 11 create an acute electrocution hazard.,Electricity Problems
+A loud explosion inside the junction box cut power to twenty homes.,Electricity Problems
+Overhead utility wires entangled in tree branches arc during wind gusts.,Electricity Problems
+Power trips immediately every time mild rain begins in this sector.,Electricity Problems
+Transformer oil leaks onto the sidewalk from an overheating unit.,Electricity Problems
+Corrugated metal sheets on the bus shelter roof hang loose over commuters.,Public Infrastructure Damage
+Broken steel guardrails along the flyover curve bent dangerously outward.,Public Infrastructure Damage
+Public stone benches in the civic square cracked apart and have sharp edges.,Public Infrastructure Damage
+Deep structural cracks appeared under the pedestrian foot-overbridge staircase.,Public Infrastructure Damage
+A tilting boundary wall at the government clinic threatens to topple.,Public Infrastructure Damage
+Shattered glass panels at the transit kiosk litter the waiting platform.,Public Infrastructure Damage
+Rusted iron railings on the canal bridge detached leaving a wide gap.,Public Infrastructure Damage
+Concrete ceiling plaster inside the municipal library keeps flaking off.,Public Infrastructure Damage
+A highway overhead signboard frame snapped on one side and sways in wind.,Public Infrastructure Damage
+Damaged median bollards rolled into the active traffic carriageway.,Public Infrastructure Damage
+Crumbling exit steps at the suburban railway hall trip hurrying travelers.,Public Infrastructure Damage
+The retaining wall beside the hillside road bulged after heavy moisture.,Public Infrastructure Damage
+Broken bicycle dock frames outside the metro gate obstruct entry.,Public Infrastructure Damage
+Corroded stairs on the elevated pedestrian bridge feel unstable underfoot.,Public Infrastructure Damage
+Route 24 city buses skipped three scheduled morning departures in a row.,Public Transport
+Commuters waited fifty minutes at the shelter without any bus arriving.,Public Transport
+Automated ticket vending machines at the metro concourse reject all cash.,Public Transport
+Overcrowded evening buses leave workers stranded at the IT corridor stop.,Public Transport
+City bus drivers routinely ignore passengers waiting at the minor stop.,Public Transport
+Weekend metro feeder shuttles were halted without prior passenger notice.,Public Transport
+Blank electronic arrival screens leave travelers guessing bus timings.,Public Transport
+Jammed wheelchair ramps prevent disabled riders from boarding low-floor buses.,Public Transport
+Broken door hydraulics kept a moving municipal bus door swinging open.,Public Transport
+Bus bunching brings three empty buses together after a one-hour gap.,Public Transport
+Leaking roof panels drip water across seats inside the express transit bus.,Public Transport
+Long ticket counter queues form daily because two of three booths stay closed.,Public Transport
+Abrupt early termination of evening shuttle trips strands night shift staff.,Public Transport
+Missing route maps and stop numbers confuse visitors at the central hub.,Public Transport
+A pack of aggressive street dogs chased morning joggers outside the park.,Stray Animals
+Stray cattle resting on the dark highway lane caused a scooter crash.,Stray Animals
+Troops of monkeys enter open apartment balconies and bite residents.,Stray Animals
+An injured stray dog limping near the busy crossing needs veterinary rescue.,Stray Animals
+Loose bulls fighting beside parked bikes toppled several vehicles.,Stray Animals
+Stray cows block the hospital emergency driveway every afternoon.,Stray Animals
+Two delivery riders were bitten by fierce stray dogs near block K.,Stray Animals
+Uncollected animal carcass beside the boundary fence creates awful odor.,Stray Animals
+Herd of wandering cattle stalls traffic outside the wholesale market.,Stray Animals
+Aggressive stray dogs bark nonstop and charge at children after school.,Stray Animals
+Feral pigs root through street corners near the residential blocks.,Stray Animals
+Stray dogs sleep beneath parked cars creating daily hazards at startup.,Stray Animals
+A visibly sick stray dog with mange wanders near the playground swings.,Stray Animals
+Wandering goats and cows crowd the narrow bridge during rush hour.,Stray Animals
+The municipal public toilet near the bus bay lacks water and stinks horribly.,Public Sanitation
+Street sweepers have skipped cleaning our residential lanes for two weeks.,Public Sanitation
+Open urination beside the market boundary wall makes passing unbearable.,Public Sanitation
+Broken door latches inside public restrooms deprive users of privacy.,Public Sanitation
+Overflowing mobile toilets at the fairground leak dirty water onto paths.,Public Sanitation
+Slime and rotting vegetable washwater make the bazaar alley slippery and foul.,Public Sanitation
+Choked urinals in the civic complex overflow across the tiled floor.,Public Sanitation
+Stinking public washrooms at the park remain locked during busy mornings.,Public Sanitation
+Spitting grime and litter coat the pedestrian subway walls without cleaning.,Public Sanitation
+"No soap, running water, or caretaker exists at the station public toilet.",Public Sanitation
+Unhygienic stagnant grease outside food stalls attracts rodents and flies.,Public Sanitation
+Dead rats and uncollected swept dust heaps sit beside the school wall.,Public Sanitation
+Algae buildup on public stone steps causes pedestrians to slip daily.,Public Sanitation
+Zero sanitation maintenance turned the underpass corner into an open latrine.,Public Sanitation
+Unmarked dump trucks unload demolition rubble onto the vacant corner plot at night.,Illegal Dumping
+Mountains of broken bricks and cement sacks were dumped illegally beside the lake.,Illegal Dumping
+Electronic waste and shattered CRT monitors lie dumped along the canal bank.,Illegal Dumping
+Commercial builders tip excavation mud onto the public green belt every weekend.,Illegal Dumping
+Unauthorized chemical barrels were abandoned secretly behind the industrial fence.,Illegal Dumping
+Old vehicle tires and foam mattresses pile up at an illegal roadside dump.,Illegal Dumping
+Nighttime tempo vans empty restaurant garbage directly into the storm channel.,Illegal Dumping
+Contractor debris from nearby remodeling blocks half the municipal land.,Illegal Dumping
+Broken ceramic tiles and plumbing scrap were dumped along the railway edge.,Illegal Dumping
+Hazardous medical packaging bags appeared dumped inside the open scrubland.,Illegal Dumping
+Tractors tip truckloads of demolition concrete near the highway shoulder.,Illegal Dumping
+Industrial ash dumped illegally blows dust across nearby farmsteads.,Illegal Dumping
+Abandoned plot next to block G became an unauthorized commercial dump site.,Illegal Dumping
+Scrap dealers dump oil-soaked metal waste illegally beside the park fence.,Illegal Dumping
+Knee-high wild weeds overtook the neighborhood park lawn and pathways.,Park and Green Space Maintenance
+Snapped swing chains and rusted slide edges endanger kids at the playground.,Park and Green Space Maintenance
+An uprooted gulmohar tree fell across the morning jogging track.,Park and Green Space Maintenance
+Dried park grass turned dusty brown because irrigation sprinklers broke.,Park and Green Space Maintenance
+Missing wooden planks on garden benches leave rusty bolts exposed.,Park and Green Space Maintenance
+Overgrown thorny shrubs block visibility along the community park trail.,Park and Green Space Maintenance
+Broken perimeter fencing allows stray cattle to trample newly planted saplings.,Park and Green Space Maintenance
+Outdoor gym machines in the public garden have seized bearings and broken pedals.,Park and Green Space Maintenance
+Dry cracked fountain basins collect stagnant rainwater and algae.,Park and Green Space Maintenance
+Dead overhanging tree limbs threaten walkers seated below in the park.,Park and Green Space Maintenance
+Uprooted tree roots buckled jogging path tiles across the central garden.,Park and Green Space Maintenance
+Median avenue trees are wilting rapidly from complete lack of watering.,Park and Green Space Maintenance
+Sandpit play area is littered with sharp gravel and broken glass.,Park and Green Space Maintenance
+Pruned branch heaps have sat rotting inside the park corner for three weeks.,Park and Green Space Maintenance
+Broken sidewalk paver blocks trip pedestrians outside the metro concourse.,Footpath / Pedestrian Issues
+Shopkeepers stacked display crates across the entire footpath forcing walkers into traffic.,Footpath / Pedestrian Issues
+Faded zebra crossing paint outside the school leaves students crossing unprotected.,Footpath / Pedestrian Issues
+Parked motorcycles completely occupy the narrow pedestrian sidewalk.,Footpath / Pedestrian Issues
+A missing drain cover slab on the footpath leaves a sudden ankle-deep gap.,Footpath / Pedestrian Issues
+Absent wheelchair curb ramps trap mobility scooters at the intersection.,Footpath / Pedestrian Issues
+Pedestrian crossing signal buttons do not trigger a walk phase.,Footpath / Pedestrian Issues
+Uneven sunken walkway tiles collect mud whenever rain falls.,Footpath / Pedestrian Issues
+Food carts and generators blocked the continuous footpath along the main road.,Footpath / Pedestrian Issues
+High broken curb stones make stepping onto the sidewalk hard for seniors.,Footpath / Pedestrian Issues
+Electric transformer boxes sit squarely across the narrow pedestrian path.,Footpath / Pedestrian Issues
+Tactile blind-navigation tiles are shattered outside the hospital gate.,Footpath / Pedestrian Issues
+Two-wheelers riding onto the sidewalk scatter walking commuters.,Footpath / Pedestrian Issues
+Sidewalk ends abruptly at the bridge leaving zero space for pedestrians.,Footpath / Pedestrian Issues
+An unbarricaded six-foot excavation trench sits beside active car lanes.,Construction Hazards
+Bricks and wet mortar drop onto the sidewalk from an uncovered construction floor.,Construction Hazards
+Heaps of construction sand and steel rods spill across half the street.,Construction Hazards
+Cable-laying crews left open pits overnight without reflective warning cones.,Construction Hazards
+Swaying bamboo scaffolding overhangs the crowded pedestrian passage.,Construction Hazards
+Missing safety netting on a tall building site rains dust and debris below.,Construction Hazards
+Mixer trucks wash wet concrete slurry directly onto the residential street.,Construction Hazards
+Protruding iron rebars at eye level stick out past the site boundary.,Construction Hazards
+Heavy crane arms swing concrete buckets right over moving traffic lanes.,Construction Hazards
+Dug-up utility trench filled with rainwater hides a deep drop from cyclists.,Construction Hazards
+Collapsing mud walls inside a deep basement dig threaten adjacent pavement.,Construction Hazards
+Unsecured tin site barricades blow outward into passing motorbikes.,Construction Hazards
+Builders stacked concrete blocks precariously along an unlit road bend.,Construction Hazards
+Stone-cutting crews spray sparks and rock chips into the open walkway.,Construction Hazards
