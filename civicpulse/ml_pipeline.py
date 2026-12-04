@@ -57,9 +57,9 @@ class CivicComplaintClassifier:
     def __init__(
         self,
         c_value: float = 8.0,
-        ood_sim_threshold: float = 0.18,
-        fallback_prob_threshold: float = 0.26,
-        uncertain_prob_threshold: float = 0.40,
+        ood_sim_threshold: float = 0.16,
+        fallback_prob_threshold: float = 0.20,
+        uncertain_prob_threshold: float = 0.42,
         uncertain_margin_threshold: float = 0.08,
     ) -> None:
         self.c_value = c_value
@@ -229,15 +229,18 @@ class CivicComplaintClassifier:
 
         top_features = self._extract_top_word_features(norm_text, raw_top_category, top_n=5)
 
-        # Out-of-distribution / unfamiliar fallback gating
-        has_strong_lexical_overlap = (max_sim >= self.ood_sim_threshold) and (max_word_sim >= 0.10)
+        # Out-of-distribution / unfamiliar fallback gating:
+        # Reject genuinely unrelated/non-civic text without over-rejecting valid
+        # civic complaints that simply have modest multi-class probability.
+        has_strong_lexical_overlap = (max_sim >= self.ood_sim_threshold) and (max_word_sim >= 0.14)
         is_too_uncertain_for_class = (
             top_prob < self.fallback_prob_threshold
-            or (max_word_sim < 0.08 and top_prob < 0.70)
+            or (max_word_sim < 0.10 and top_prob < 0.65)
             or (max_sim < 0.14)
+            or (len(top_features) <= 1 and top_prob < 0.45)
         )
         # Protect against single generic verb/adjective matches on non-civic text
-        if not has_strong_lexical_overlap and len(top_features) <= 1 and top_prob < 0.72:
+        if not has_strong_lexical_overlap and len(top_features) <= 2 and top_prob < 0.55:
             is_too_uncertain_for_class = True
 
         if is_too_uncertain_for_class:

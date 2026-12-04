@@ -1,58 +1,53 @@
 # CivicPulse AI
 
-**CivicPulse AI** is an intelligent civic problem detection, explainable NLP classification, risk scoring, and community analytics platform built with Python, Streamlit, Scikit-learn, Plotly, and SQLite.
+**CivicPulse AI** is a civic problem detection, explainable NLP classification, risk scoring, and community analytics platform built with Python, Streamlit, Scikit-learn, Plotly, and SQLite.
 
-Citizens describe local problems in plain language; CivicPulse AI automatically classifies the complaint across an expanded 20-category civic taxonomy, explains why the prediction was made, flags low-confidence or unrelated inputs for review instead of guessing blindly, computes a multi-factor risk score independent of model confidence, finds related complaints, and identifies emerging area hotspots.
+The application provides two focused pages:
+1. **Report a Problem** — Citizen-facing complaint reporting with automatic category prediction, confidence display, editable category confirmation/correction, severity & risk assessment, duplicate guard, and similar complaint lookup.
+2. **Community Dashboard** — Database-driven analytics with synchronized Category, Area, Severity, Date Range, and Keyword filters, interactive Plotly charts, emerging hotspot indicators, and CSV export.
 
 ---
 
-## Key Capabilities
+## Supported Civic Categories (20)
 
-- **Expanded 20-Category Civic Taxonomy**:
-  1. `Road / Pothole`
-  2. `Streetlight`
-  3. `Garbage / Waste`
-  4. `Waterlogging / Drainage`
-  5. `Water Supply`
-  6. `Traffic`
-  7. `Public Safety`
-  8. `Air Pollution`
-  9. `Noise Pollution`
-  10. `Sewage Problems`
-  11. `Electricity Problems`
-  12. `Public Infrastructure Damage`
-  13. `Public Transport`
-  14. `Stray Animals`
-  15. `Public Sanitation`
-  16. `Illegal Dumping`
-  17. `Park and Green Space Maintenance`
-  18. `Footpath / Pedestrian Issues`
-  19. `Construction Hazards`
-  20. `Other / Unclassified` (confidence & out-of-distribution fallback)
+The trained ML classifier supports **19 civic categories**, plus **`Other / Unclassified`** as an out-of-distribution/uncertain fallback:
 
-- **Hybrid NLP Pipeline & Unseen Complaint Handling**:
-  - Unicode cleaning, contraction expansion, and corpus-driven fuzzy spelling normalization (`DomainSpellNormalizer`) that fixes noisy typos (e.g., `pathhole` -> `pothole`) without hardcoded category rules.
-  - `FeatureUnion` combining **Word TF-IDF (1–2 n-grams)** and **Character `char_wb` TF-IDF (3–5 n-grams)** with L2 normalization and balanced **Logistic Regression**.
-  - **Cosine-similarity out-of-distribution (OOD) gating** and confidence thresholds so non-civic or ambiguous text is routed to `Other / Unclassified` and flagged for user confirmation/correction rather than forced into an incorrect category.
+1. `Road / Pothole`
+2. `Streetlight`
+3. `Garbage / Waste`
+4. `Waterlogging / Drainage`
+5. `Water Supply`
+6. `Traffic`
+7. `Public Safety`
+8. `Air Pollution`
+9. `Noise Pollution`
+10. `Sewage Problems`
+11. `Electricity Problems`
+12. `Public Infrastructure Damage`
+13. `Public Transport`
+14. `Stray Animals`
+15. `Public Sanitation`
+16. `Illegal Dumping`
+17. `Park and Green Space Maintenance`
+18. `Footpath / Pedestrian Issues`
+19. `Construction Hazards`
+20. `Other / Unclassified`
 
-- **Explainable AI (XAI)**:
-  - Displays predicted category, probability confidence, confidence badge (`High`, `Moderate`, `Low / Needs Review`), top-3 candidate probabilities, actual Logistic Regression feature weight contributions, and nearest historical pattern agreement.
+---
 
-- **Multi-Factor Risk & Severity Engine** (`0–100` score -> `Low`, `Medium`, `High`, `Critical`):
-  - Strictly decoupled from ML confidence.
-  - Combines category hazard baseline, critical/moderate severity indicators in text, public safety / vulnerable-context exposure, similar report density, area recurrence, and 48-hour / 7-day temporal bursts.
+## Technical Architecture
 
-- **Smart Similarity, Duplicate Guard & Hotspot Detection**:
-  - Word + char-ngram cosine similarity to surface related prior reports while filtering unrelated complaints.
-  - Duplicate submission guard prevents accidental double-clicks in the same normalized area.
-  - Hotspot engine classifies recurring area clusters as `Emerging Signal`, `Active Hotspot Candidate`, or `Confirmed High-Frequency Cluster` with explicit advisories distinguishing community signals from confirmed emergencies.
-
-- **Community Analytics Dashboard & Honest Spatial Handling**:
-  - Interactive Plotly charts (category distribution, severity donut, area breakdown, time trends, treemap) updated dynamically by Area, Category, Severity, Date Range, and Keyword filters, plus CSV export.
-  - Interactive GPS scatter map renders automatically when users attach verified coordinates, and explicitly notes when coordinates are unavailable for text-only addresses (never inventing coordinates).
-
-- **Backward-Compatible SQLite Persistence**:
-  - Safe schema migration (`ALTER TABLE`) preserves all pre-existing complaint records while adding confidence, review status, user-correction tracking, risk breakdown JSON, and optional coordinates.
+- **NLP & Classification (`civicpulse/preprocessing.py`, `civicpulse/ml_pipeline.py`)**:
+  - Unicode cleaning, contraction expansion, and corpus-driven fuzzy spelling correction (`DomainSpellNormalizer`) without hardcoded category overrides.
+  - `FeatureUnion` combining **Word TF-IDF (1–2 n-grams)** and **Character `char_wb` TF-IDF (3–5 n-grams)**, L2 normalization, and balanced **Logistic Regression**.
+  - Cosine-similarity out-of-distribution (OOD) gating to route non-civic/unsupported inputs to `Other / Unclassified`, while requesting user confirmation on low-confidence civic predictions.
+- **Risk Scoring (`civicpulse/risk_engine.py`)**:
+  - Calculates `0–100` risk scores (`Low`, `Medium`, `High`, `Critical`) strictly independently of ML confidence using category baseline, severity cues, safety exposure, similar reports, area recurrence, and temporal bursts.
+- **Similarity & Hotspots (`civicpulse/similarity_engine.py`)**:
+  - Surfaces related complaints, prevents accidental double-submission in the same area, and identifies emerging area-category hotspots.
+- **Database (`civicpulse/database.py`)**:
+  - Safe backward-compatible SQLite migrations preserving legacy complaint records and supporting parameterized `query_reports(...)` filtering for the Community Dashboard.
+  - `civicpulse.db` is ignored in `.gitignore` to avoid committing local/personal complaint data.
 
 ---
 
@@ -60,26 +55,24 @@ Citizens describe local problems in plain language; CivicPulse AI automatically 
 
 ```text
 CivicPulse-AI/
-├── app.py                        # Streamlit multi-page UI (Report, Dashboard, ML Insights)
+├── app.py                        # 2-page Streamlit app (Report a Problem, Community Dashboard)
 ├── civicpulse/
-│   ├── __init__.py
-│   ├── taxonomy.py               # 20-category taxonomy & domain metadata
+│   ├── taxonomy.py               # Unified 20-category taxonomy & domain metadata
 │   ├── preprocessing.py          # Text cleaning, location normalization & spell normalizer
-│   ├── ml_pipeline.py            # TF-IDF FeatureUnion + Logistic Regression + OOD gate + XAI
+│   ├── ml_pipeline.py            # Word+Char TF-IDF + Logistic Regression + OOD gate + XAI
 │   ├── risk_engine.py            # Multi-factor risk & severity calculator
 │   ├── similarity_engine.py      # Similarity search, duplicate guard & hotspot detection
-│   ├── database.py               # SQLite migrations & safe CRUD
-│   ├── geo_utils.py              # Optional coordinate validation & spatial split
-│   └── ui_styles.py              # Clean civic-tech CSS & KPI card components
+│   ├── database.py               # SQLite migrations & parameterized database filtering
+│   ├── geo_utils.py              # Optional coordinate validation
+│   └── ui_styles.py              # Civic-tech CSS & KPI card components
 ├── scripts/
 │   ├── prepare_datasets.py       # Builds leak-free training_data.csv & evaluation_data.csv
-│   └── evaluate_model.py         # Reproducible validation & held-out evaluation runner
+│   └── evaluate_model.py         # Internal validation & held-out evaluation script
 ├── tests/
-│   └── test_civicpulse.py        # Pytest suite covering ML, OOD, risk, similarity, DB, geo
+│   └── test_civicpulse.py        # Pytest suite
 ├── models/                       # Cached trained model & evaluation_report.json
 ├── training_data.csv             # 2,850 balanced training samples (19 categories x 150)
 ├── evaluation_data.csv           # 266 independent held-out evaluation samples (19 x 14)
-├── civicpulse.db                 # SQLite database (existing records preserved)
 ├── requirements.txt
 └── README.md
 ```
@@ -88,10 +81,9 @@ CivicPulse-AI/
 
 ## Setup & Execution (Windows PowerShell)
 
-1. **Create and activate a virtual environment** (if not already present):
+1. **Activate the virtual environment**:
 
 ```powershell
-python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -101,7 +93,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-3. **Run model training and evaluation** (optional — the app also loads/trains automatically):
+3. **Run internal model evaluation (optional)**:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/evaluate_model.py
@@ -118,5 +110,3 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
-
-Open the local URL printed by Streamlit (typically `http://localhost:8501`) in your browser.

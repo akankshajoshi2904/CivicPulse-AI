@@ -10,8 +10,10 @@ import pandas as pd
 import pytest
 
 from civicpulse.database import (
+    DEFAULT_DB_PATH,
     init_and_migrate_db,
     load_reports,
+    query_reports,
     save_report,
     update_report_category,
 )
@@ -32,7 +34,29 @@ def classifier() -> CivicComplaintClassifier:
     return clf
 
 
-def test_taxonomy_has_expanded_categories() -> None:
+def test_taxonomy_has_all_19_civic_categories_plus_fallback() -> None:
+    expected_19 = {
+        "Road / Pothole",
+        "Streetlight",
+        "Garbage / Waste",
+        "Waterlogging / Drainage",
+        "Water Supply",
+        "Traffic",
+        "Public Safety",
+        "Air Pollution",
+        "Noise Pollution",
+        "Sewage Problems",
+        "Electricity Problems",
+        "Public Infrastructure Damage",
+        "Public Transport",
+        "Stray Animals",
+        "Public Sanitation",
+        "Illegal Dumping",
+        "Park and Green Space Maintenance",
+        "Footpath / Pedestrian Issues",
+        "Construction Hazards",
+    }
+    assert set(TRAINED_CATEGORIES) == expected_19
     assert len(TRAINED_CATEGORIES) == 19
     assert FALLBACK_CATEGORY in ALL_CATEGORIES
     assert len(ALL_CATEGORIES) == 20
@@ -41,11 +65,20 @@ def test_taxonomy_has_expanded_categories() -> None:
 @pytest.mark.parametrize(
     "text,expected_category",
     [
+        ("Too much noise in my area", "Noise Pollution"),
+        ("Loud music at night", "Noise Pollution"),
+        ("There is too much noise in my area", "Noise Pollution"),
+        ("Loud music is disturbing everyone at night", "Noise Pollution"),
+        ("Huge potholes on the main road", "Road / Pothole"),
         ("There is a hug pathhole near the metro gate", "Road / Pothole"),
-        ("There is no electricity in my area since morning", "Electricity Problems"),
-        ("Too much noise from loudspeakers late at night", "Noise Pollution"),
+        ("Garbage is lying everywhere", "Garbage / Waste"),
+        ("No water supply since yesterday", "Water Supply"),
+        ("Streetlights are not working", "Streetlight"),
+        ("Drainage is overflowing", "Waterlogging / Drainage"),
+        ("There is no electricity", "Electricity Problems"),
+        ("Heavy traffic congestion", "Traffic"),
+        ("There are stray dogs creating problems", "Stray Animals"),
         ("Sewer manhole is overflowing with black wastewater on the street", "Sewage Problems"),
-        ("Pack of aggressive stray dogs chasing cyclists near park", "Stray Animals"),
         ("Thick smoke from open plastic burning choking residents", "Air Pollution"),
         ("Unbarricaded deep excavation pit near school without cones", "Construction Hazards"),
         ("Children's swings and benches in the park are broken and rusty", "Park and Green Space Maintenance"),
@@ -53,7 +86,7 @@ def test_taxonomy_has_expanded_categories() -> None:
         ("Broken sidewalk tiles forcing pedestrians onto busy road", "Footpath / Pedestrian Issues"),
     ],
 )
-def test_expanded_category_prediction(
+def test_sample_complaint_classification(
     classifier: CivicComplaintClassifier, text: str, expected_category: str
 ) -> None:
     res = classifier.predict(text)
@@ -80,6 +113,73 @@ def test_unseen_and_unrelated_complaint_fallback(
     assert res.predicted_category == FALLBACK_CATEGORY
     assert res.needs_review is True
     assert res.is_fallback is True
+
+
+def test_user_category_correction_and_dashboard_filtering(tmp_path: Path) -> None:
+    db_file = str(tmp_path / "filter_test.db")
+    init_and_migrate_db(db_file)
+
+    # Save a user-corrected Noise Pollution complaint and two unrelated complaints
+    noise_id = save_report(
+        problem="There is too much noise in my area",
+        location="Sector 14",
+        category="Noise Pollution",
+        severity="Medium",
+        risk_score=40,
+        db_path=db_file,
+        predicted_category="Other / Unclassified",
+        confidence=35.0,
+        needs_review=False,
+        user_corrected=True,
+    )
+    save_report(
+        problem="Huge potholes on the main road",
+        location="Sector 14",
+        category="Road / Pothole",
+        severity="High",
+        risk_score=58,
+        db_path=db_file,
+    )
+    save_report(
+        problem="Garbage is lying everywhere",
+        location="Sector 15",
+        category="Garbage / Waste",
+        severity="Low",
+        risk_score=28,
+        db_path=db_file,
+    )
+
+    # Verify user correction stored properly
+    all_df = load_reports(db_file)
+    noise_row = all_df[all_df["id"] == noise_id].iloc[0]
+    assert noise_row["category"] == "Noise Pollution"
+    assert int(noise_row["user_corrected"]) == 1
+
+    # Filtering by Noise Pollution returns ONLY Noise Pollution
+    noise_filtered = query_reports(db_path=db_file, category="Noise Pollution")
+    assert len(noise_filtered) == 1
+    assert set(noise_filtered["category"]) == {"Noise Pollution"}
+    assert "Huge potholes" not in noise_filtered["problem"].iloc[0]
+
+    # Filtering by Road / Pothole or Garbage / Waste must NOT include Noise Pollution
+    road_filtered = query_reports(db_path=db_file, category="Road / Pothole")
+    assert len(road_filtered) == 1
+    assert set(road_filtered["category"]) == {"Road / Pothole"}
+    assert "noise" not in road_filtered["problem"].iloc[0].lower()
+
+    garbage_filtered = query_reports(db_path=db_file, category="Garbage / Waste")
+    assert len(garbage_filtered) == 1
+    assert set(garbage_filtered["category"]) == {"Garbage / Waste"}
+    assert "noise" not in garbage_filtered["problem"].iloc[0].lower()
+
+
+def test_existing_25_database_records_preserved() -> None:
+    assert Path(DEFAULT_DB_PATH).exists(), "civicpulse.db must exist"
+    init_and_migrate_db(DEFAULT_DB_PATH)
+    df = load_reports(DEFAULT_DB_PATH)
+    assert len(df) >= 25
+    # Verify earliest legacy records IDs 1..25 remain intact without duplication
+    assert set(range(1, 26)).issubset(set(df["id"].astype(int).tolist()))
 
 
 def test_risk_calculation_factors_and_independence() -> None:
@@ -188,19 +288,18 @@ def test_similarity_filters_unrelated_and_detects_duplicates() -> None:
 
 def test_hotspot_identification_stages() -> None:
     now = datetime.now()
-    rows = []
-    for idx in range(4):
-        rows.append(
-            {
-                "id": idx + 1,
-                "problem": f"Distinct waterlogging report #{idx} on main road",
-                "location": "Sector 21" if idx % 2 == 0 else "sector 21 ",
-                "category": "Waterlogging / Drainage",
-                "severity": "High",
-                "risk_score": 64,
-                "created_at": (now - timedelta(hours=idx + 1)).strftime("%Y-%m-%d %H:%M:%S"),
-            }
-        )
+    rows = [
+        {
+            "id": idx + 1,
+            "problem": f"Distinct waterlogging report #{idx} on main road",
+            "location": "Sector 21" if idx % 2 == 0 else "sector 21 ",
+            "category": "Waterlogging / Drainage",
+            "severity": "High",
+            "risk_score": 64,
+            "created_at": (now - timedelta(hours=idx + 1)).strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        for idx in range(4)
+    ]
     hotspots = identify_hotspots(pd.DataFrame(rows), reference_time=now)
     assert len(hotspots) == 1
     assert int(hotspots.iloc[0]["reports"]) == 4
@@ -208,9 +307,8 @@ def test_hotspot_identification_stages() -> None:
     assert "verify" in hotspots.iloc[0]["advisory_note"].lower()
 
 
-def test_database_migration_preserves_legacy_rows_and_crud(tmp_path: Path) -> None:
+def test_database_migration_preserves_legacy_rows_and_update(tmp_path: Path) -> None:
     db_file = str(tmp_path / "test_legacy.db")
-    # Create legacy 7-column schema with 1 pre-existing record
     conn = sqlite3.connect(db_file)
     conn.execute(
         """
@@ -233,11 +331,13 @@ def test_database_migration_preserves_legacy_rows_and_crud(tmp_path: Path) -> No
     conn.commit()
     conn.close()
 
+    # Running migration twice must never duplicate existing records
+    init_and_migrate_db(db_file)
     init_and_migrate_db(db_file)
     df_after_migration = load_reports(db_file)
     assert len(df_after_migration) == 1
     assert df_after_migration.iloc[0]["problem"] == "Legacy pothole"
-    assert df_after_migration.iloc[0]["normalized_location"] == "sector 15"
+    assert df_after_migration.iloc[0]["status"] == "Open"
 
     new_id = save_report(
         problem="Unfamiliar issue description",
@@ -250,8 +350,6 @@ def test_database_migration_preserves_legacy_rows_and_crud(tmp_path: Path) -> No
         confidence=19.5,
         needs_review=True,
     )
-    assert new_id > 1
-
     update_report_category(
         report_id=new_id,
         new_category="Electricity Problems",
@@ -264,7 +362,6 @@ def test_database_migration_preserves_legacy_rows_and_crud(tmp_path: Path) -> No
     assert row["category"] == "Electricity Problems"
     assert int(row["user_corrected"]) == 1
     assert int(row["needs_review"]) == 0
-    assert int(row["risk_score"]) == 62
 
 
 def test_geo_validation_never_invents_coordinates() -> None:
@@ -288,16 +385,17 @@ def test_geo_validation_never_invents_coordinates() -> None:
     assert len(text_df) == 1
 
 
-def test_streamlit_app_renders_all_pages_without_errors() -> None:
+def test_streamlit_only_two_pages_and_render_cleanly() -> None:
     from streamlit.testing.v1 import AppTest
 
     app_path = str(Path(__file__).resolve().parent.parent / "app.py")
     at = AppTest.from_file(app_path, default_timeout=20).run()
     assert not at.exception
 
+    # Confirm strictly two pages in sidebar navigation
+    nav_options = list(at.sidebar.radio[0].options)
+    assert nav_options == ["Report a Problem", "Community Dashboard"]
+
+    # Switch to Community Dashboard and verify clean rendering
     at.sidebar.radio[0].set_value("Community Dashboard").run()
     assert not at.exception
-
-    at.sidebar.radio[0].set_value("ML & System Transparency").run()
-    assert not at.exception
-

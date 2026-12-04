@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 18:35:16",
+  "generated_at": "2026-12-04 19:05:37",
   "model_architecture": "FeatureUnion(Word TF-IDF 1-2gram + Char-wb TF-IDF 3-5gram) + L2 Norm + Balanced LogisticRegression + Cosine OOD Gate",
   "c_value": 8.0,
   "training_samples": 2850,
@@ -1203,12 +1203,12 @@
       },
       {
         "input": "Check the cricket match score for tomorrow evening.",
-        "predicted_category": "Other / Unclassified",
+        "predicted_category": "Traffic",
         "raw_top_category": "Traffic",
         "confidence": 23.2,
         "max_train_similarity": 0.29,
         "needs_review": true,
-        "is_fallback": true,
+        "is_fallback": false,
         "handled_safely": true
       },
       {
